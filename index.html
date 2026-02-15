@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepi's Accessories | Iconic Jewelry</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink: #ff77bc;
+            --purple: #9d50bb;
+            --blue: #2ebf91;
+            --bg: #0a0a0c;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: white; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, .logo { font-family: 'Syne', sans-serif; text-transform: uppercase; }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px; height: 20px;
+            background: var(--pink);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+
+        /* Hero & 3D Canvas */
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            z-index: -1;
+        }
+
+        nav {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 2px; }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            background: linear-gradient(to right, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sections */
+        section { padding: 100px 5%; position: relative; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--pink); }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 5% 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo h2 { color: var(--pink); margin-bottom: 1rem; }
+        .footer-links h4 { margin-bottom: 1.5rem; color: #fff; }
+        .footer-links p, .footer-links a { 
+            color: #888; 
+            text-decoration: none; 
+            display: block; 
+            margin-bottom: 0.8rem;
+            transition: 0.3s;
+        }
+        .footer-links a:hover { color: var(--pink); }
+
+        .signature {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: #444;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="canvas-container"></div>
+
+    <nav>
+        <div class="logo">DEEPI'S Accessories </div>
+        <div class="nav-links">
+            <a href="https://instagram.com/deepidharma" target="_blank" style="color: white; font-size: 1.5rem;"><i class='bx bxl-instagram'></i></a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="reveal">DRIP IN<br>DREAMS.</h1>
+        <p style="max-width: 500px; margin-top: 20px; opacity: 0.8;">Premium handcrafted necklaces, and earrings designed for the bold. Elevate your aesthetic with Deepi's Accessories.</p>
+    </section>
+
+    <section id="shop">
+        <h2 class="reveal">The Collection</h2>
+        <div class="grid">
+            <div class="card parallax-item">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800" alt="Chains">
+                <h3> Necklaces</h3>
+                <p>Heavy links, light feelings.</p>
+            </div>
+            <div class="card parallax-item">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" alt="Earrings">
+                <h3>Earings</h3>
+                <p>Catch the light from every angle.</p>
+            </div>
+            <div class="card parallax-item">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=1200" alt="Bracelets">
+                <h3>Aura Bracelets</h3>
+                <p>The perfect wrist candy.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <h2>DEEPI'S</h2>
+                <p>High-fidelity accessories for the modern Gen-Z icon. We believe in bold expressions and timeless quality.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <a href="#">Necklaces</a>
+                <a href="#">Bracelets</a>
+                <a href="#">Earrings</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <p><i class='bx bx-envelope'></i> deepidharma@gmail.com</p>
+                <p><i class='bx bx-phone'></i> +91 8610110901</p>
+                <p><i class='bx bxl-instagram'></i> @deepidharma</p>
+            </div>
+        </div>
+        <div class="signature">
+            <p>DESIGN BY MOURISH DEVELOPERS &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Three.js Background Implementation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const geometry = new THREE.IcosahedronGeometry(1.5, 0);
+        const material = new THREE.MeshNormalMaterial({ wireframe: true });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        camera.position.z = 5;
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            sphere.rotation.x += 0.005;
+            sphere.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+        animate3D();
+
+        // 2. GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Smooth Reveal for Text
+        gsap.from(".reveal", {
+            duration: 1.5,
+            y: 100,
+            opacity: 0,
+            stagger: 0.3,
+            ease: "power4.out"
+        });
+
+        // Parallax Effect for Product Cards
+        gsap.utils.toArray(".parallax-item").forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1
+                },
+                y: 50,
+                opacity: 0.5
+            });
+        });
+
+        // 3. Custom Cursor Follow
+        const cursor = document.getElementById('cursor');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1
+            });
+        });
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
